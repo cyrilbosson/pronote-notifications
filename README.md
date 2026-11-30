@@ -2,7 +2,7 @@
 
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
 
-Script Python qui se connecte à Pronote (compte parent), surveille l’emploi du temps des enfants sur les **7 prochains jours**, et envoie un e-mail dès qu’un cours passe à **annulé** ou est **rétabli**.
+Script Python qui se connecte à Pronote (compte parent), surveille l’emploi du temps des enfants sur les **14 prochains jours**, et envoie un e-mail dès qu’un cours passe à **annulé** ou est **rétabli**.
 
 ## ⚙️ Fonctionnement
 
