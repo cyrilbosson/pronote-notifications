@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 TOKEN_KEYS = ("pronote_url", "username", "password", "uuid")
 QR_KEYS = ("login", "jeton", "url")
 # Horizon de surveillance (aujourd'hui inclus)
-WATCH_DAYS = 7
+WATCH_DAYS = 14
 
 MAILJET_API_KEY = os.environ['MAILJET_API_KEY']
 MAILJET_API_SECRET = os.environ['MAILJET_API_SECRET']
