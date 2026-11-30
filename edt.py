@@ -22,6 +22,7 @@ TOKEN_KEYS = ("pronote_url", "username", "password", "uuid")
 QR_KEYS = ("login", "jeton", "url")
 # Horizon de surveillance (aujourd'hui inclus)
 WATCH_DAYS = 14
+RECEIVER_EMAILS = os.environ['RECEIVER_EMAILS'].split(',')
 
 MAILJET_API_KEY = os.environ['MAILJET_API_KEY']
 MAILJET_API_SECRET = os.environ['MAILJET_API_SECRET']
@@ -207,6 +208,13 @@ def login(creds: dict) -> SafeParentClient:
 def send_email(messages: list[dict]) -> None:
     text_message = ""
     html_message = ""
+    json_receivers = []
+
+    for receiver in RECEIVER_EMAILS:
+        json_receivers.append({
+            "Email": receiver,
+        })
+
     for line in messages:
         if line['canceled']:
             label = f"ANNULÉ"
@@ -221,19 +229,14 @@ def send_email(messages: list[dict]) -> None:
     data = {
         'Messages': [
             {
-            'From': {
-                "Email": "contact@cyrilbosson.com",
-                "Name": "Cyril Bosson"
-            },
-            "Subject": "Certains cours ont été modifiés !",
-            "TextPart": text_message,
-            "HTMLPart": html_message,
-            'To': [
-                {
-                "Email": "bosson.cyril@gmail.com",
-                "Name": "Cyril Bosson"
-                }
-            ]
+                'From': {
+                    "Email": "contact@cyrilbosson.com",
+                    "Name": "Cyril Bosson"
+                },
+                "Subject": "Certains cours ont été modifiés !",
+                "TextPart": text_message,
+                "HTMLPart": html_message,
+                'To': json_receivers
             }
         ]
     }

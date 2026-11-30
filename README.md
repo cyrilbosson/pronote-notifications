@@ -37,6 +37,7 @@ Créer un fichier `.env` à la racine :
 ```env
 MAILJET_API_KEY=votre_cle
 MAILJET_API_SECRET=votre_secret
+RECEIVER_EMAILS=email1@example.com,email2@example.com
 ```
 
 ### 🔑 Credentials Pronote
